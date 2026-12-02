@@ -1,5 +1,5 @@
 ---
-title: "Project title"
+title: "Spam filter: block or deliver"
 format:
   revealjs:
     embed-resources: true
@@ -11,16 +11,24 @@ format:
 
 ## Action
 
-What should be done. Replace this sentence.
+Block (quarantine) an email when the model's P(spam) is at least 0.167; deliver it otherwise.
+
+The model is a logistic regression on word counts from the message text (Apache SpamAssassin corpus). A frozen sentence-embedding model was also tried, per reviewer request, and did not beat word counts — see `analysis.ipynb`.
 
 ## Reason
 
-Why, in the decision maker's units. The held-out score in `analysis.ipynb` has to agree with this slide.
+At that threshold, expected cost on held-out messages is **0.038 cost units/email**, versus **0.756** for always delivering — a 95% reduction.
+
+The threshold itself comes from the provider's own stated cost ratio: a missed spam/phishing email is assumed to cost 5 times what a wrongly blocked legitimate email costs. 0.167 = 1 / (1 + 5).
 
 ## Risk
 
-The main risk of the action: a probability or a cost, not the held-out score.
+The main risk of blocking is a **false positive**: a legitimate email never reaches the inbox.
+
+On held-out data (561 legitimate, 100 spam messages): **10 of 561 legitimate emails were blocked (1.8%)**, and 3 of 100 spam messages still got through (3%).
 
 ## Value
 
-What it is worth to be less wrong, in the units of the loss.
+Expected cost dropped from 0.756 to 0.038 cost units/email — 0.718 of it is already captured.
+
+What's left: **0.038 cost units/email** is the most a better model could still be worth here, at this cost ratio — a perfect classifier would only save that much more. Most of the achievable value is already on the table.

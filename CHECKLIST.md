@@ -44,9 +44,9 @@ Tick every line that the pushed `main` covers. A line you cannot tick needs one 
 
 ## 7. Communicate
 
-- [ ] `presentation.html` is a title slide plus the action, the reason, the risk with a number, and the value of being less wrong. It was rendered from `presentation.qmd` after the last edit to that file. Not started yet.
-- [ ] The key effects are in plain language and in real units. Not started yet.
-- [ ] The limits: where the model should not be trusted, what was assumed, and what you would do with more time or data. Written in `analysis.ipynb`'s Limits section; not yet carried into the presentation.
+- [x] `presentation.html` is a title slide plus the action, the reason, the risk with a number, and the value of being less wrong. It was rendered from `presentation.qmd` after the last edit to that file.
+- [x] The key effects are in plain language and in real units (cost units/email, counts of blocked/missed messages out of the held-out set).
+- [x] The limits: where the model should not be trusted, what was assumed, and what you would do with more time or data. Written in `analysis.ipynb`'s Limits sections (both the Spambase run and the raw-text pivot); the presentation itself stays to the required four slides per the README, so limits are discussed live, not on a fifth slide.
 
 ## Repository
 

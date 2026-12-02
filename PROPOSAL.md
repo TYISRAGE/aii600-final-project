@@ -13,3 +13,7 @@ Limitation: these are pre-2000 corporate-email spam signals, not modern phishing
 ## Decision affected by the model
 
 An email provider's spam filter decides whether to deliver a message to the inbox or quarantine/block it, based on the model's predicted P(spam). A false positive (blocking a legitimate email) costs the recipient a missed message. A false negative (delivering actual spam/phishing) costs exposure to fraud, credential theft, or at minimum an annoyance. This project assumes false negatives cost more than false positives, and sets the classification threshold from that stated cost ratio rather than the default 0.5.
+
+## Update, 2026-12-01
+
+Per reviewer issue #1: Spambase's features are pre-extracted frequencies with no raw message left to embed, so it cannot test an embedding-based model. The primary data and model are now the Apache SpamAssassin raw-text corpus and a frozen sentence-embedding logistic regression; the Spambase run above is kept as the frequency-feature comparison case. The decision, the probability, and the cost-ratio threshold are unchanged. See `decisions.md`, 2026-12-01 entries, and `analysis.ipynb`.
